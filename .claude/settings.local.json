@@ -3,7 +3,9 @@
     "allow": [
       "Bash(.specify/scripts/bash/create-new-feature.sh:*)",
       "Bash(.specify/scripts/bash/check-prerequisites.sh:*)",
-      "Bash(.specify/scripts/bash/setup-plan.sh:*)"
+      "Bash(.specify/scripts/bash/setup-plan.sh:*)",
+      "Bash(.specify/scripts/bash/update-agent-context.sh:*)",
+      "Bash(git -C /Users/joostdenboer/Projects/tryout/spec-kit-tryout/ha-dashboard-slideshow-card branch --show-current)"
     ],
     "deny": [],
     "ask": []
