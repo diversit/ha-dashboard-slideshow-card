@@ -1,50 +1,110 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version: 0.0.0 → 1.0.0
+Modified Principles: N/A (initial constitution)
+Added Sections:
+  - Core Principles (all 5 principles)
+  - Testing Standards
+  - Development Workflow
+  - Governance
+Removed Sections: N/A
+Templates Status:
+  ✅ plan-template.md - Constitution Check section references this document
+  ✅ spec-template.md - Requirement standards align with testing principles
+  ✅ tasks-template.md - TDD workflow matches Principle III
+  ✅ commands/*.md - All command files reviewed for consistency
+Follow-up TODOs: None
+-->
+
+# HA Dashboard Slideshow Card Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Home Assistant Integration First
+Every feature must be designed for seamless Home Assistant integration. Components must follow Home Assistant card conventions, support the new Sections view type, and integrate with Home Assistant's state management. Custom elements must be registered properly and follow Lovelace card patterns. Integration testing in a real Home Assistant environment is mandatory before release.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+**Rationale**: This is a Home Assistant custom card - compatibility and proper integration are non-negotiable for user trust and functionality.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Visual Preview & Testing
+All visual features must be testable and previewable in Home Assistant. Changes to UI components require visual verification in the actual dashboard environment. Test cases must include examples for different section layouts, card configurations, and theme variations (light/dark mode).
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Rationale**: Dashboard cards are inherently visual - testing must validate the user experience, not just functionality.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Test-First Development (NON-NEGOTIABLE)
+TDD is mandatory: Tests are written first, user approves test coverage, tests fail, then implement. Red-Green-Refactor cycle strictly enforced. No production code without failing tests first. Integration tests must verify Home Assistant card lifecycle (creation, updates, removal).
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Ensures quality, prevents regressions, and validates requirements before implementation effort.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. TypeScript & Type Safety
+All code must be written in TypeScript with strict type checking enabled. Custom card configuration must be fully typed. Home Assistant entity types and state objects must use proper type definitions. No `any` types except when interfacing with untyped third-party libraries (must be documented).
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Rationale**: Type safety prevents runtime errors and improves maintainability for custom cards that interact with complex HA APIs.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Performance & Browser Compatibility
+Cards must render efficiently without blocking the UI thread. Support for modern browsers (Chrome, Firefox, Safari) is required. Animations and transitions must maintain 60fps. Image loading must be optimized for slideshow functionality. Bundle size should be minimized for fast dashboard loading.
+
+**Rationale**: Dashboard performance directly impacts user experience - slow cards degrade the entire HA interface.
+
+## Testing Standards
+
+### Test Coverage Requirements
+- Unit tests for all business logic and utilities
+- Integration tests for Home Assistant card lifecycle
+- Visual regression tests for UI components
+- Configuration schema validation tests
+- Theme compatibility tests (light/dark mode)
+
+### Test Environment
+- Tests must run in both isolated and Home Assistant environments
+- Visual tests require actual HA dashboard preview
+- Mock Home Assistant APIs only when necessary
+- Test data must represent realistic dashboard scenarios
+
+## Development Workflow
+
+### Implementation Process
+1. Specification defines user requirements (no tech details)
+2. Plan documents technical approach and research
+3. Tests written first (must fail initially)
+4. Implementation makes tests pass
+5. Visual preview in Home Assistant required
+6. Code review and type checking
+7. Integration validation before merge
+
+### Code Quality Gates
+- TypeScript compiler passes with no errors
+- All tests pass (unit, integration, visual)
+- ESLint/Prettier formatting enforced
+- Bundle size within limits (<100KB recommended)
+- Home Assistant card validator passes
+- Manual visual verification in HA dashboard
+
+### Documentation Requirements
+- README with installation and configuration instructions
+- Card configuration schema documentation
+- Visual examples and screenshots
+- Migration guides for breaking changes
+- Home Assistant community forum integration
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Amendment Process
+Constitution changes require:
+1. Documented rationale for the change
+2. Impact assessment on existing features
+3. Team approval (or project owner for solo projects)
+4. Migration plan if principles change
+5. Version increment following semantic versioning
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Versioning Policy
+- **MAJOR**: Breaking changes to governance or principle removals
+- **MINOR**: New principles added or expanded guidance
+- **PATCH**: Clarifications, wording improvements, typo fixes
+
+### Compliance
+- All PRs must verify constitutional compliance
+- Complexity and deviations must be justified in plan.md
+- Regular audits to ensure adherence
+- This constitution supersedes conflicting practices
+
+**Version**: 1.0.0 | **Ratified**: 2025-09-23 | **Last Amended**: 2025-09-23
