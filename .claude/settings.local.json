@@ -5,7 +5,8 @@
       "Bash(.specify/scripts/bash/check-prerequisites.sh:*)",
       "Bash(.specify/scripts/bash/setup-plan.sh:*)",
       "Bash(.specify/scripts/bash/update-agent-context.sh:*)",
-      "Bash(git -C /Users/joostdenboer/Projects/tryout/spec-kit-tryout/ha-dashboard-slideshow-card branch --show-current)"
+      "Bash(git -C /Users/joostdenboer/Projects/tryout/spec-kit-tryout/ha-dashboard-slideshow-card branch --show-current)",
+      "Bash(/Users/joostdenboer/Projects/tryout/spec-kit-tryout/ha-dashboard-slideshow-card/.specify/scripts/bash/check-prerequisites.sh:*)"
     ],
     "deny": [],
     "ask": []
