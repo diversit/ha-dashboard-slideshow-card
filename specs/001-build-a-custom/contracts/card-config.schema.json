@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Slideshow Card Configuration",
+  "type": "object",
+  "required": ["type", "media_folder"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "custom:slideshow-card",
+      "description": "Card type identifier"
+    },
+    "media_folder": {
+      "type": "string",
+      "pattern": "^/media/.+",
+      "description": "Home Assistant media folder path"
+    },
+    "transition": {
+      "type": "string",
+      "enum": [
+        "fade",
+        "slide_up",
+        "slide_down",
+        "slide_left",
+        "slide_right",
+        "zoom",
+        "flip",
+        "dissolve",
+        "wipe",
+        "cross-fade"
+      ],
+      "default": "fade",
+      "description": "Transition effect between photos"
+    },
+    "transition_duration": {
+      "type": "number",
+      "minimum": 100,
+      "maximum": 5000,
+      "default": 500,
+      "description": "Transition duration in milliseconds"
+    },
+    "display_duration": {
+      "type": "number",
+      "minimum": 1000,
+      "maximum": 60000,
+      "default": 5000,
+      "description": "Display duration per photo in milliseconds"
+    },
+    "ordering": {
+      "type": "string",
+      "enum": ["alphabetical", "random", "date_newest", "date_oldest"],
+      "default": "alphabetical",
+      "description": "Photo ordering mode"
+    },
+    "border": {
+      "type": "object",
+      "required": ["enabled"],
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Enable border around photos"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^(#[0-9A-Fa-f]{6}|#[0-9A-Fa-f]{3}|rgb\\(|rgba\\(|hsl\\(|hsla\\(|[a-z]+).*$",
+          "default": "#ffffff",
+          "description": "Border color (CSS color)"
+        },
+        "thickness": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 2,
+          "description": "Border thickness in pixels"
+        },
+        "style": {
+          "type": "string",
+          "enum": ["solid", "dashed", "dotted"],
+          "default": "solid",
+          "description": "Border style"
+        }
+      },
+      "description": "Border configuration"
+    },
+    "auto_refresh_interval": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 300,
+      "default": 30,
+      "description": "Auto-refresh interval in seconds (0 to disable)"
+    }
+  },
+  "additionalProperties": false
+}
