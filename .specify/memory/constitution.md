@@ -1,12 +1,9 @@
 <!--
 Sync Impact Report:
-Version: 0.0.0 → 1.0.0
-Modified Principles: N/A (initial constitution)
-Added Sections:
-  - Core Principles (all 5 principles)
-  - Testing Standards
-  - Development Workflow
-  - Governance
+Version: 1.0.0 → 1.1.0
+Modified Principles:
+  - Principle I: Added minimum HA version requirement (2025.8.3)
+Added Sections: N/A
 Removed Sections: N/A
 Templates Status:
   ✅ plan-template.md - Constitution Check section references this document
@@ -22,6 +19,8 @@ Follow-up TODOs: None
 
 ### I. Home Assistant Integration First
 Every feature must be designed for seamless Home Assistant integration. Components must follow Home Assistant card conventions, support the new Sections view type, and integrate with Home Assistant's state management. Custom elements must be registered properly and follow Lovelace card patterns. Integration testing in a real Home Assistant environment is mandatory before release.
+
+**Minimum HA Version**: 2025.8.3 (required for Sections view and getGridOptions() support)
 
 **Rationale**: This is a Home Assistant custom card - compatibility and proper integration are non-negotiable for user trust and functionality.
 
@@ -59,6 +58,7 @@ Cards must render efficiently without blocking the UI thread. Support for modern
 - Visual tests require actual HA dashboard preview
 - Mock Home Assistant APIs only when necessary
 - Test data must represent realistic dashboard scenarios
+- Minimum HA version 2025.8.3 required for testing
 
 ## Development Workflow
 
@@ -78,6 +78,7 @@ Cards must render efficiently without blocking the UI thread. Support for modern
 - Bundle size within limits (<100KB recommended)
 - Home Assistant card validator passes
 - Manual visual verification in HA dashboard
+- Version compatibility check (HA 2025.8.3+)
 
 ### Documentation Requirements
 - README with installation and configuration instructions
@@ -85,6 +86,7 @@ Cards must render efficiently without blocking the UI thread. Support for modern
 - Visual examples and screenshots
 - Migration guides for breaking changes
 - Home Assistant community forum integration
+- Minimum HA version prominently documented
 
 ## Governance
 
@@ -107,4 +109,4 @@ Constitution changes require:
 - Regular audits to ensure adherence
 - This constitution supersedes conflicting practices
 
-**Version**: 1.0.0 | **Ratified**: 2025-09-23 | **Last Amended**: 2025-09-23
+**Version**: 1.1.0 | **Ratified**: 2025-09-23 | **Last Amended**: 2025-09-23
