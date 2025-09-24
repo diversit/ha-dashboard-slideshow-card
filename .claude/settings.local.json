@@ -9,7 +9,8 @@
       "Bash(/Users/joostdenboer/Projects/tryout/spec-kit-tryout/ha-dashboard-slideshow-card/.specify/scripts/bash/check-prerequisites.sh:*)",
       "Bash(/Users/joostdenboer/Projects/tryout/spec-kit-tryout/ha-dashboard-slideshow-card/.specify/scripts/bash/setup-plan.sh:*)",
       "Bash(/Users/joostdenboer/Projects/tryout/spec-kit-tryout/ha-dashboard-slideshow-card/.specify/scripts/bash/update-agent-context.sh:*)",
-      "Bash(npm install)"
+      "Bash(npm install)",
+      "Bash(npm run build:*)"
     ],
     "deny": [],
     "ask": []

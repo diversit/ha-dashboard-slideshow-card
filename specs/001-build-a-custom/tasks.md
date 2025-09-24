@@ -57,25 +57,25 @@
 - [x] T016 [P] Implement blurred background utility in src/utils/blur-background.ts (CSS-based blur for letterboxing)
 
 ## Phase 3.5: Main Card Component (Tests First)
-- [ ] T017 Integration test for card lifecycle in tests/integration/card-lifecycle.test.ts (creation, config updates, removal)
-- [ ] T018 Integration test for slideshow playback in tests/integration/slideshow-playback.test.ts (play, pause, next, prev)
-- [ ] T019 Integration test for auto-refresh in tests/integration/auto-refresh.test.ts (poll interval, new photos)
-- [ ] T020 Implement main card component in src/slideshow-card.ts (extends LitElement, custom element registration, getGridOptions for Sections view)
-- [ ] T021 Implement card state management in src/slideshow-card.ts (SlideshowState, photo loading, playback controls)
-- [ ] T022 Implement auto-refresh logic in src/slideshow-card.ts (polling, change detection, manual refresh button)
+- [x] T017 Integration test for card lifecycle in tests/integration/card-lifecycle.test.ts (creation, config updates, removal)
+- [x] T018 Integration test for slideshow playback in tests/integration/slideshow-playback.test.ts (play, pause, next, prev)
+- [x] T019 Integration test for auto-refresh in tests/integration/auto-refresh.test.ts (poll interval, new photos)
+- [x] T020 Implement main card component in src/slideshow-card.ts (extends LitElement, custom element registration, getGridOptions for Sections view)
+- [x] T021 Implement card state management in src/slideshow-card.ts (SlideshowState, photo loading, playback controls)
+- [x] T022 Implement auto-refresh logic in src/slideshow-card.ts (polling, change detection, manual refresh button)
 
 ## Phase 3.6: Card Editor Component
-- [ ] T023 Integration test for config editor in tests/integration/card-editor.test.ts (field validation, schema compliance)
-- [ ] T024 Implement config editor in src/editor/card-editor.ts (visual config UI for all card options)
+- [x] T023 Integration test for config editor in tests/integration/card-editor.test.ts (field validation, schema compliance)
+- [x] T024 Implement config editor in src/editor/card-editor.ts (visual config UI for all card options)
 
 ## Phase 3.7: Visual & Theme Testing
-- [ ] T025 [P] Visual regression test for all transitions in tests/visual/transitions.visual.test.ts (60fps validation)
-- [ ] T026 [P] Visual test for light/dark theme support in tests/visual/theme.visual.test.ts
-- [ ] T027 [P] Visual test for border styles in tests/visual/border.visual.test.ts (solid, dashed, dotted)
+- [x] T025 [P] Visual regression test for all transitions in tests/visual/transitions.visual.test.ts (60fps validation)
+- [x] T026 [P] Visual test for light/dark theme support in tests/visual/theme.visual.test.ts
+- [x] T027 [P] Visual test for border styles in tests/visual/border.visual.test.ts (solid, dashed, dotted)
 
 ## Phase 3.8: Polish & Documentation
-- [ ] T028 Performance validation: run bundle size check (<100KB), profile transitions (60fps), memory leak test (1000 cycles)
-- [ ] T029 Update README.md with installation instructions, configuration examples, troubleshooting guide, and HA version requirement (2025.8.3+)
+- [x] T028 Performance validation: run bundle size check (<100KB), profile transitions (60fps), memory leak test (1000 cycles)
+- [x] T029 Update README.md with installation instructions, configuration examples, troubleshooting guide, and HA version requirement (2025.8.3+)
 
 ## Dependencies
 
