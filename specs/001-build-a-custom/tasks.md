@@ -31,30 +31,30 @@
 - Include exact file paths in descriptions
 
 ## Phase 3.1: Setup & Configuration
-- [ ] T001 Initialize TypeScript project with package.json, tsconfig.json (strict mode), and .gitignore
-- [ ] T002 Install dependencies: lit-element, @web/test-runner, @open-wc/testing, typescript, rollup, terser
-- [ ] T003 [P] Configure build tooling: rollup.config.js for bundling, with terser minification and <100KB target
-- [ ] T004 [P] Configure linting: ESLint + Prettier for TypeScript, enforce Home Assistant code style
+- [x] T001 Initialize TypeScript project with package.json, tsconfig.json (strict mode), and .gitignore
+- [x] T002 Install dependencies: lit-element, @web/test-runner, @open-wc/testing, typescript, rollup, terser
+- [x] T003 [P] Configure build tooling: rollup.config.js for bundling, with terser minification and <100KB target
+- [x] T004 [P] Configure linting: ESLint + Prettier for TypeScript, enforce Home Assistant code style
 
 ## Phase 3.2: Type Definitions & Contracts (Tests First) ⚠️ MUST COMPLETE BEFORE 3.3
 **CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
 
-- [ ] T005 [P] Contract test for card-config.schema.json validation in tests/contract/config-schema.test.ts
-- [ ] T006 [P] Contract test for media API browse endpoint in tests/contract/media-api-browse.test.ts
-- [ ] T007 [P] Contract test for media API resolve endpoint in tests/contract/media-api-resolve.test.ts
-- [ ] T008 [P] Unit test for transition utilities in tests/unit/transitions.test.ts (all 10 transition types)
-- [ ] T009 [P] Unit test for ordering utilities in tests/unit/ordering.test.ts (4 ordering modes)
-- [ ] T010 [P] Unit test for media API client in tests/unit/media-api.test.ts (browse, resolve, error handling)
+- [x] T005 [P] Contract test for card-config.schema.json validation in tests/contract/config-schema.test.ts
+- [x] T006 [P] Contract test for media API browse endpoint in tests/contract/media-api-browse.test.ts
+- [x] T007 [P] Contract test for media API resolve endpoint in tests/contract/media-api-resolve.test.ts
+- [x] T008 [P] Unit test for transition utilities in tests/unit/transitions.test.ts (all 10 transition types)
+- [x] T009 [P] Unit test for ordering utilities in tests/unit/ordering.test.ts (4 ordering modes)
+- [x] T010 [P] Unit test for media API client in tests/unit/media-api.test.ts (browse, resolve, error handling)
 
 ## Phase 3.3: Core Type Definitions (ONLY after contract tests are failing)
-- [ ] T011 [P] Define TypeScript interfaces in src/types.ts (SlideshowCardConfig, BorderConfig, Photo, SlideshowState, all enums)
-- [ ] T012 [P] Create HA card type definitions in src/types/ha-types.ts (LovelaceCardConfig, HomeAssistant, GridOptions)
+- [x] T011 [P] Define TypeScript interfaces in src/types.ts (SlideshowCardConfig, BorderConfig, Photo, SlideshowState, all enums)
+- [x] T012 [P] Create HA card type definitions in src/types/ha-types.ts (LovelaceCardConfig, HomeAssistant, GridOptions)
 
 ## Phase 3.4: Utility Implementations (ONLY after unit tests are failing)
-- [ ] T013 [P] Implement transition utilities in src/utils/transitions.ts (10 transition types: fade, slide_*, zoom, flip, dissolve, wipe, cross-fade)
-- [ ] T014 [P] Implement ordering utilities in src/utils/ordering.ts (alphabetical, random, date_newest, date_oldest)
-- [ ] T015 [P] Implement media API client in src/utils/media-api.ts (browse, resolve, photo filtering, error handling)
-- [ ] T016 [P] Implement blurred background utility in src/utils/blur-background.ts (CSS-based blur for letterboxing)
+- [x] T013 [P] Implement transition utilities in src/utils/transitions.ts (10 transition types: fade, slide_*, zoom, flip, dissolve, wipe, cross-fade)
+- [x] T014 [P] Implement ordering utilities in src/utils/ordering.ts (alphabetical, random, date_newest, date_oldest)
+- [x] T015 [P] Implement media API client in src/utils/media-api.ts (browse, resolve, photo filtering, error handling)
+- [x] T016 [P] Implement blurred background utility in src/utils/blur-background.ts (CSS-based blur for letterboxing)
 
 ## Phase 3.5: Main Card Component (Tests First)
 - [ ] T017 Integration test for card lifecycle in tests/integration/card-lifecycle.test.ts (creation, config updates, removal)

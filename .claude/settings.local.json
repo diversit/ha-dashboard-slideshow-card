@@ -8,7 +8,8 @@
       "Bash(git -C /Users/joostdenboer/Projects/tryout/spec-kit-tryout/ha-dashboard-slideshow-card branch --show-current)",
       "Bash(/Users/joostdenboer/Projects/tryout/spec-kit-tryout/ha-dashboard-slideshow-card/.specify/scripts/bash/check-prerequisites.sh:*)",
       "Bash(/Users/joostdenboer/Projects/tryout/spec-kit-tryout/ha-dashboard-slideshow-card/.specify/scripts/bash/setup-plan.sh:*)",
-      "Bash(/Users/joostdenboer/Projects/tryout/spec-kit-tryout/ha-dashboard-slideshow-card/.specify/scripts/bash/update-agent-context.sh:*)"
+      "Bash(/Users/joostdenboer/Projects/tryout/spec-kit-tryout/ha-dashboard-slideshow-card/.specify/scripts/bash/update-agent-context.sh:*)",
+      "Bash(npm install)"
     ],
     "deny": [],
     "ask": []

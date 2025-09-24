@@ -1,0 +1,38 @@
+{
+  "name": "ha-dashboard-slideshow-card",
+  "version": "1.0.0",
+  "description": "Home Assistant custom card for displaying photo slideshows from media folders",
+  "main": "dist/slideshow-card.js",
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c --watch",
+    "test": "web-test-runner \"tests/**/*.test.ts\" --node-resolve",
+    "test:visual": "web-test-runner \"tests/visual/**/*.visual.test.ts\" --node-resolve",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\""
+  },
+  "keywords": ["home-assistant", "custom-card", "slideshow", "photos", "lovelace"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "lit": "^3.1.0"
+  },
+  "devDependencies": {
+    "@open-wc/testing": "^4.0.0",
+    "@rollup/plugin-node-resolve": "^15.2.0",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^11.1.0",
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@web/test-runner": "^0.18.0",
+    "@web/test-runner-visual-regression": "^0.9.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.1.1",
+    "rollup": "^4.9.0",
+    "tslib": "^2.6.2",
+    "typescript": "^5.3.3"
+  }
+}
