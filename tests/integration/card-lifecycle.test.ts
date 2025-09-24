@@ -1,7 +1,7 @@
 import { fixture, expect } from '@open-wc/testing';
-import '../../src/slideshow-card.js';
-import { SlideshowCard } from '../../src/slideshow-card.js';
-import { SlideshowCardConfig } from '../../src/types.js';
+import '../../src/slideshow-card';
+import { SlideshowCard } from '../../src/slideshow-card';
+import { SlideshowCardConfig } from '../../src/types';
 
 describe('Card Lifecycle', () => {
   it('should create card element', async () => {

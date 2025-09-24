@@ -88,7 +88,7 @@ export class SlideshowCard extends LitElement implements LovelaceCard {
   }
 
   get autoRefreshInterval(): number {
-    return this._config.auto_refresh_interval || 30;
+    return this._config?.auto_refresh_interval || 30;
   }
 
   get autoRefreshEnabled(): boolean {
@@ -118,7 +118,9 @@ export class SlideshowCard extends LitElement implements LovelaceCard {
 
   connectedCallback(): void {
     super.connectedCallback();
-    this._startAutoRefresh();
+    if (this._config) {
+      this._startAutoRefresh();
+    }
   }
 
   disconnectedCallback(): void {
@@ -386,4 +388,6 @@ declare global {
   }
 }
 
-window.customElements.define('slideshow-card', SlideshowCard);
+if (!window.customElements.get('slideshow-card')) {
+  window.customElements.define('slideshow-card', SlideshowCard);
+}

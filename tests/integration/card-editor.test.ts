@@ -1,7 +1,7 @@
 import { fixture, expect } from '@open-wc/testing';
-import '../../src/editor/card-editor.js';
-import { SlideshowCardEditor } from '../../src/editor/card-editor.js';
-import { SlideshowCardConfig } from '../../src/types.js';
+import '../../src/editor/card-editor';
+import { SlideshowCardEditor } from '../../src/editor/card-editor';
+import { SlideshowCardConfig } from '../../src/types';
 
 describe('Card Editor', () => {
   let el: SlideshowCardEditor;

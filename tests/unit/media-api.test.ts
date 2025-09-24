@@ -4,13 +4,35 @@ import { Photo } from '../../src/types.js';
 
 describe('Media API Client', () => {
   let client: MediaAPIClient;
+  let mockHass: any;
 
   beforeEach(() => {
-    client = new MediaAPIClient();
+    mockHass = {
+      callWS: async (msg: any) => {
+        if (msg.type === 'media_source/browse_media') {
+          return {
+            title: 'test-photos',
+            media_class: 'directory',
+            media_content_type: 'directory',
+            media_content_id: msg.media_content_id,
+            can_play: false,
+            can_expand: true,
+            children: [],
+          };
+        }
+        if (msg.type === 'media_source/resolve_media') {
+          return {
+            url: '/local/photos/test.jpg',
+            mime_type: 'image/jpeg',
+          };
+        }
+        return {};
+      },
+    };
+    client = new MediaAPIClient(mockHass);
   });
 
   it('should browse media folder', async () => {
-    // This will fail until implemented
     const result = await client.browse('/media/photos');
     expect(result).to.have.property('children');
     expect(result.children).to.be.an('array');
@@ -49,8 +71,9 @@ describe('Media API Client', () => {
   });
 
   it('should handle browse errors gracefully', async () => {
+    const errorClient = new MediaAPIClient();
     try {
-      await client.browse('/media/nonexistent');
+      await errorClient.browse('/media/nonexistent');
       expect.fail('Should have thrown error');
     } catch (error) {
       expect(error).to.be.instanceOf(Error);

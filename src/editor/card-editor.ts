@@ -280,4 +280,6 @@ declare global {
   }
 }
 
-window.customElements.define('slideshow-card-editor', SlideshowCardEditor);
+if (!window.customElements.get('slideshow-card-editor')) {
+  window.customElements.define('slideshow-card-editor', SlideshowCardEditor);
+}
